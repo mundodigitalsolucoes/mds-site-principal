@@ -195,6 +195,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   </Link>
                 </div>
 
+                {featuredPost.slug === "como-vender-mais-natal-2026" && (
+                  <div className="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Materiais Especial de Natal">
+                    {["E-book gratuito", "YouTube", "Spotify"].map((label) => (
+                      <span key={label} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-center text-sm font-medium text-slate-600">{label} • Em breve</span>
+                    ))}
+                  </div>
+                )}
+
                 {featuredPost.slug === "black-friday-2026-pequenas-empresas" && (
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Materiais Black Friday 2026">
                     <a href="/ebooks/bvmais-black-friday-2026-final-github.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#e0ae4f] px-3 py-3 text-center text-sm font-bold text-[#202640] transition hover:brightness-105">📘 Baixar e-book</a>

@@ -1,3 +1,4 @@
+import natal2026 from "./bora-vender-natal-2026";
 import blackFriday2026 from "./bora-vender-black-friday-2026";
 import metodoMds from "./o-que-e-o-metodo-mds";
 import marketingVendasPmes from "./marketing-e-vendas-pmes";
@@ -9,6 +10,7 @@ import diaDoCliente from "./dia-do-cliente-como-vender-mais";
 import aparecerGoogleIa from "./como-aparecer-google-pesquisas-ia";
 
 export const blogPosts = [
+  natal2026,
   blackFriday2026,
   boraVenderOutubro2026,
   aparecerGoogleIa,

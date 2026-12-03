@@ -123,6 +123,23 @@ function renderContentBlocks(content: string, slug: string) {
     .filter(Boolean);
 
   return blocks.map((block, index) => {
+    if (slug === "como-vender-mais-natal-2026" && ["**[RECURSOS BV NATAL]**", "**[EBOOK BV NATAL]**", "**[PODCAST BV NATAL]**"].includes(block)) {
+      const showGuide = block !== "**[PODCAST BV NATAL]**";
+      const showPodcast = block !== "**[EBOOK BV NATAL]**";
+      return (
+        <section key={index} className="my-8 rounded-3xl bg-[#2f3453] p-6 text-white sm:p-8" aria-label="Materiais Especial de Natal">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#f3c96e]">Bora Vender+ • Especial de Natal</span>
+          <h2 className="mt-2 text-2xl font-bold">Leve as estratégias com você</h2>
+          <p className="mt-2 text-sm text-slate-200">Materiais complementares em breve.</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {showGuide && <span className="rounded-xl bg-[#e0ae4f] px-4 py-4 text-center text-sm font-bold text-[#202640]">E-book gratuito • Em breve</span>}
+            {showPodcast && <span className="rounded-xl border border-white/20 px-4 py-4 text-center text-sm">YouTube • Em breve</span>}
+            {showPodcast && <span className="rounded-xl border border-white/20 px-4 py-4 text-center text-sm">Spotify • Em breve</span>}
+          </div>
+        </section>
+      );
+    }
+
     if (
       (slug === BORA_VENDER_SETEMBRO_SLUG || slug === DIA_DO_CLIENTE_SLUG) &&
       block === "**[DOWNLOAD DO GUIA SERÁ INSERIDO AQUI]**"
