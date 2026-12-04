@@ -1,3 +1,4 @@
+import { NATAL_SLUG, NatalCover, NatalResources } from "@/components/NatalResources";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -147,8 +148,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             <div className="grid md:grid-cols-2 md:items-start">
               <Link
                 href={`/blog/${featuredPost.slug}`}
-                className="relative block aspect-[1200/630] w-full overflow-hidden bg-[#071a34] md:self-start"
+                className={featuredPost.slug === NATAL_SLUG ? "block w-full overflow-hidden bg-[#071a34] md:self-start" : "relative block aspect-[1200/630] w-full overflow-hidden bg-[#071a34] md:self-start"}
               >
+                {featuredPost.slug === NATAL_SLUG ? <NatalCover alt={featuredPost.title} priority /> : (
                 <Image
                   src={featuredPost.slug === "black-friday-2026-pequenas-empresas" ? "/images/blog/bv-black-friday-ebook.webp" : featuredPost.coverImage}
                   alt={featuredPost.title}
@@ -157,6 +159,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   className="object-cover"
                   priority
                 />
+                )}
               </Link>
 
               <div className="flex flex-col justify-center p-8 md:p-10">
@@ -195,13 +198,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   </Link>
                 </div>
 
-                {featuredPost.slug === "como-vender-mais-natal-2026" && (
-                  <div className="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Materiais Especial de Natal">
-                    {["E-book gratuito", "YouTube", "Spotify"].map((label) => (
-                      <span key={label} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-center text-sm font-medium text-slate-600">{label} • Em breve</span>
-                    ))}
-                  </div>
-                )}
+                {featuredPost.slug === NATAL_SLUG && <NatalResources compact />}
 
                 {featuredPost.slug === "black-friday-2026-pequenas-empresas" && (
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Materiais Black Friday 2026">

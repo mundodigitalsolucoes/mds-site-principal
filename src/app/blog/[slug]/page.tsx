@@ -1,3 +1,4 @@
+import { NATAL_SLUG, NatalCover, NatalResources } from "@/components/NatalResources";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -123,21 +124,8 @@ function renderContentBlocks(content: string, slug: string) {
     .filter(Boolean);
 
   return blocks.map((block, index) => {
-    if (slug === "como-vender-mais-natal-2026" && ["**[RECURSOS BV NATAL]**", "**[EBOOK BV NATAL]**", "**[PODCAST BV NATAL]**"].includes(block)) {
-      const showGuide = block !== "**[PODCAST BV NATAL]**";
-      const showPodcast = block !== "**[EBOOK BV NATAL]**";
-      return (
-        <section key={index} className="my-8 rounded-3xl bg-[#2f3453] p-6 text-white sm:p-8" aria-label="Materiais Especial de Natal">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#f3c96e]">Bora Vender+ • Especial de Natal</span>
-          <h2 className="mt-2 text-2xl font-bold">Leve as estratégias com você</h2>
-          <p className="mt-2 text-sm text-slate-200">Materiais complementares em breve.</p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            {showGuide && <span className="rounded-xl bg-[#e0ae4f] px-4 py-4 text-center text-sm font-bold text-[#202640]">E-book gratuito • Em breve</span>}
-            {showPodcast && <span className="rounded-xl border border-white/20 px-4 py-4 text-center text-sm">YouTube • Em breve</span>}
-            {showPodcast && <span className="rounded-xl border border-white/20 px-4 py-4 text-center text-sm">Spotify • Em breve</span>}
-          </div>
-        </section>
-      );
+    if (slug === NATAL_SLUG && ["**[RECURSOS BV NATAL]**", "**[EBOOK BV NATAL]**", "**[PODCAST BV NATAL]**"].includes(block)) {
+      return <NatalResources key={index} showGuide={block !== "**[PODCAST BV NATAL]**"} showPodcast={block !== "**[EBOOK BV NATAL]**"} />;
     }
 
     if (
@@ -345,9 +333,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-8 md:px-8">
-        <div className="relative h-[240px] overflow-hidden rounded-3xl bg-slate-100 md:h-[420px]">
-          <Image src={showBlackFridayResources ? "/images/blog/bv-black-friday-ebook.webp" : post.coverImage} alt={post.title} fill priority className="object-cover" />
-        </div>
+        {post.slug === NATAL_SLUG ? (
+          <>
+            <div className="overflow-hidden rounded-3xl bg-[#071a34]"><NatalCover alt={post.title} priority /></div>
+            <NatalResources compact />
+          </>
+        ) : (
+          <div className="relative h-[240px] overflow-hidden rounded-3xl bg-slate-100 md:h-[420px]">
+            <Image src={showBlackFridayResources ? "/images/blog/bv-black-friday-ebook.webp" : post.coverImage} alt={post.title} fill priority className="object-cover" />
+          </div>
+        )}
 
         {post.slug === BORA_VENDER_SETEMBRO_SLUG && (
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
